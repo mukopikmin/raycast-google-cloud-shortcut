@@ -43,6 +43,7 @@ const CloudFunctionListComponent = ({ projectId }: Props) => {
             actions={
               <ActionPanel>
                 <Action.OpenInBrowser url={cloudFunction.url} />
+                <Action.CopyToClipboard title="Copy Console URL" content={cloudFunction.url} />
                 <OpenCloudLoggingAction target={cloudFunction} />
                 <OpenCloudAuditLoggingAction target={cloudFunction} />
                 {loadMoreAction}
