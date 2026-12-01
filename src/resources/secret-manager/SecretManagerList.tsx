@@ -38,6 +38,7 @@ const SecretManagerListComponent = (props: Props) => {
             actions={
               <ActionPanel>
                 <Action.OpenInBrowser url={secret.url} />
+                <Action.CopyToClipboard title="Copy Console URL" content={secret.url} />
                 <OpenCloudLoggingAction target={secret} />
                 <OpenCloudAuditLoggingAction target={secret} />
                 {loadMoreAction}
