@@ -47,7 +47,9 @@ type NonSearchableService = SearchDisabledService & {
 export const useServiceResource = (projectId: string): UserServiceResourceResult => {
   return {
     services: availableServices.map((service): SearchableService | NonSearchableService => {
-      const keywords = [service.name, service.category];
+      const keywords: string[] = [service.name, service.category];
+      if (service.name === "Cloud Run functions (1st gen)") keywords.push("Cloud Functions");
+      if (service.name === "Knowledge Catalog") keywords.push("Dataplex");
 
       if (isSearchEnabledService(service)) {
         switch (service.name) {
@@ -93,7 +95,7 @@ export const useServiceResource = (projectId: string): UserServiceResourceResult
               isSearchEnabled: true,
               target: <CloudStorageBucketList projectId={projectId} />,
             };
-          case "Cloud Functions":
+          case "Cloud Run functions (1st gen)":
             return {
               ...service,
               keywords,

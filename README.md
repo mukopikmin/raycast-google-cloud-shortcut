@@ -69,7 +69,7 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Cloud Run Services | Compute | Services | Yes | Yes |
 | Cloud Run Jobs | Compute | Jobs | Yes | Yes |
 | Cloud Run Worker Pools | Compute | Worker Pools | Yes | Yes |
-| Cloud Functions | Compute | Functions (gen1) | Yes | Yes |
+| Cloud Run functions (1st gen) | Compute | Functions (gen1) | Yes | Yes |
 | App Engine | Compute | Services | Yes | Yes |
 | Batch | Compute | - | - | - |
 | Cloud Storage | Storage | Buckets | - | - |
@@ -114,7 +114,7 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Dataflow | Data Analytics | - | - | - |
 | Composer | Data Analytics | - | - | - |
 | Data Fusion | Data Analytics | - | - | - |
-| Dataplex | Data Analytics | - | - | - |
+| Knowledge Catalog | Data Analytics | - | - | - |
 | Vertex AI | Machine Learning | - | - | - |
 | API & Services | Billing | - | - | - |
 | API Library | Billing | - | - | - |

@@ -28,7 +28,7 @@ export const availableServices: Service[] = [
     url: "https://console.cloud.google.com/run/worker-pools",
   },
   {
-    name: "Cloud Functions",
+    name: "Cloud Run functions (1st gen)",
     category: "Compute",
     url: "https://console.cloud.google.com/functions",
   },
@@ -261,9 +261,9 @@ export const availableServices: Service[] = [
     url: "https://console.cloud.google.com/data-fusion",
   },
   {
-    name: "Dataplex",
+    name: "Knowledge Catalog",
     category: "Data Analytics",
-    url: "https://console.cloud.google.com/dataplex",
+    url: "https://console.cloud.google.com/dataplex/dp-search",
   },
 
   {
