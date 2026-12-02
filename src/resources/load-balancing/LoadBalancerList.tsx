@@ -29,7 +29,10 @@ const LoadBalancerListComponent = ({ projectId }: Props) => {
           ].filter((a) => a.text)}
           actions={
             <ActionPanel>
-              <Action.OpenInBrowser url={resource.url} />
+              <Action.OpenInBrowser
+                title={resource.opensForwardingRulesList ? "Open Forwarding Rules List" : "Open Load Balancer"}
+                url={resource.url}
+              />
               <Action.CopyToClipboard title="Copy IP Address" content={resource.IPAddress} />
             </ActionPanel>
           }

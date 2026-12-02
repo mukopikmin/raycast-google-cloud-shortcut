@@ -10,6 +10,7 @@ export type ForwardingRule = {
   region: string;
   loadBalancingScheme: string;
   url: string;
+  opensForwardingRulesList: boolean;
 };
 
 export type LoadBalancerResource = ForwardingRule;
