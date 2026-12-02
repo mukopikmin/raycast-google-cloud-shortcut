@@ -2,12 +2,14 @@ export type Service = SearchEnabledService | SearchDisabledService;
 
 export type SearchEnabledService = {
   name: SearchEnabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
 
 export type SearchDisabledService = {
   name: SearchDisabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
@@ -19,7 +21,7 @@ export const searchEnabledServiceNames = [
   "Cloud SQL",
   "AlloyDB",
   "Cloud Storage",
-  "Cloud Functions",
+  "Cloud Run functions (1st gen)",
   "Cloud Tasks",
   "Secret Manager",
   "Service Accounts",
@@ -66,7 +68,7 @@ export const searchDisabledServiceNames = [
   "Dataflow",
   "Composer",
   "Data Fusion",
-  "Dataplex",
+  "Knowledge Catalog",
   "Vertex AI",
   "API & Services",
   "API Library",
