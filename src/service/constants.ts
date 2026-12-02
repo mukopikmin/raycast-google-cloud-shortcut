@@ -1,5 +1,7 @@
 import { Service } from "./types";
 
+export const artifactRegistryConsoleUrl = "https://console.cloud.google.com/artifacts";
+
 export const availableServices: Service[] = [
   {
     name: "Compute Engine",
@@ -217,7 +219,7 @@ export const availableServices: Service[] = [
   {
     name: "Artifact Registry",
     category: "DevOps",
-    url: "https://console.cloud.google.com/artifacts",
+    url: artifactRegistryConsoleUrl,
   },
   {
     name: "Cloud Build",
