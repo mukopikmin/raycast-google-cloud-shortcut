@@ -29,6 +29,7 @@ export const availableServices: Service[] = [
   },
   {
     name: "Cloud Run functions (1st gen)",
+    aliases: ["Cloud Functions", "Cloud Functions gen1"],
     category: "Compute",
     url: "https://console.cloud.google.com/functions",
   },
@@ -262,6 +263,7 @@ export const availableServices: Service[] = [
   },
   {
     name: "Knowledge Catalog",
+    aliases: ["Dataplex", "Dataplex Universal Catalog"],
     category: "Data Analytics",
     url: "https://console.cloud.google.com/dataplex/dp-search",
   },

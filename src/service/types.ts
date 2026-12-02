@@ -2,12 +2,14 @@ export type Service = SearchEnabledService | SearchDisabledService;
 
 export type SearchEnabledService = {
   name: SearchEnabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
 
 export type SearchDisabledService = {
   name: SearchDisabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
