@@ -19,8 +19,16 @@ const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Prop
   const repositoriesUrl = new URL(artifactRegistryConsoleUrl);
   repositoriesUrl.searchParams.set("project", projectId);
 
+  const openRepositoriesList = <Action.OpenInBrowser title="Open Repositories List" url={repositoriesUrl.toString()} />;
+
   return (
     <List isLoading={isLoading}>
+      {!isLoading && repositories?.length === 0 && (
+        <List.EmptyView
+          title="No repositories in this location"
+          actions={<ActionPanel>{openRepositoriesList}</ActionPanel>}
+        />
+      )}
       {repositories?.map((repo) => (
         <List.Item
           key={`${repo.location}/${repo.name}`}
@@ -32,7 +40,7 @@ const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Prop
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={repo.url} />
-              <Action.OpenInBrowser title="Open Repositories List" url={repositoriesUrl.toString()} />
+              {openRepositoriesList}
             </ActionPanel>
           }
         />
