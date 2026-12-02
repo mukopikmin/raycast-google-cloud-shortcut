@@ -28,7 +28,10 @@ const renderItems = () => {
 describe("service navigation after product renaming", () => {
   it.each([
     ["Cloud Run functions (1st gen)", "Cloud Functions", "/functions"],
+    ["Managed Service for Apache Spark (Dataproc Clusters)", "Dataproc", "/dataproc/clusters"],
+    ["Managed Service for Apache Airflow", "Composer", "/composer"],
     ["Knowledge Catalog", "Dataplex", "/dataplex/dp-search"],
+    ["Gemini Enterprise Agent Platform", "Vertex AI", "/vertex-ai"],
   ])("keeps %s searchable by %s and opens the selected project", (name, formerName, path) => {
     const item = renderItems().find(({ props }) => props.title === name);
     expect(item).toBeDefined();
