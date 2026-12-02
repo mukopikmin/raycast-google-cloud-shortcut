@@ -267,7 +267,7 @@ export const availableServices: Service[] = [
     name: "Knowledge Catalog",
     aliases: ["Dataplex", "Dataplex Universal Catalog"],
     category: "Data Analytics",
-    url: "https://console.cloud.google.com/dataplex",
+    url: "https://console.cloud.google.com/dataplex/dp-search",
   },
 
   {

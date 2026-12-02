@@ -54,7 +54,7 @@ describe("availableServices", () => {
       Dataflow: "https://console.cloud.google.com/dataflow",
       "Managed Service for Apache Airflow": "https://console.cloud.google.com/composer",
       "Data Fusion": "https://console.cloud.google.com/data-fusion",
-      "Knowledge Catalog": "https://console.cloud.google.com/dataplex",
+      "Knowledge Catalog": "https://console.cloud.google.com/dataplex/dp-search",
       "Gemini Enterprise Agent Platform": "https://console.cloud.google.com/vertex-ai",
       "API & Services": "https://console.cloud.google.com/apis/dashboard",
       "API Library": "https://console.cloud.google.com/apis/library",
