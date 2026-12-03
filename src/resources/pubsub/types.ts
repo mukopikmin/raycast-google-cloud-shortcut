@@ -19,7 +19,7 @@ export const createPubSubSubscription = (
     name: args.name,
     topic: args.topic,
     subscriptionType: args.subscriptionType,
-    url: `https://console.cloud.google.com/cloudpubsub/subscription/detail/${args.name}?project=${args.projectId}`,
+    url: `https://console.cloud.google.com/cloudpubsub/subscription/detail/${encodeURIComponent(args.name)}?project=${args.projectId}`,
     keywords: [args.name, args.topic, args.subscriptionType, "Subscription"],
   };
 };
@@ -37,7 +37,7 @@ export const createPubSubTopic = (
   return {
     resourceType: "Topic",
     name: args.name,
-    url: `https://console.cloud.google.com/cloudpubsub/topic/detail/${args.name}?project=${args.projectId}`,
+    url: `https://console.cloud.google.com/cloudpubsub/topic/detail/${encodeURIComponent(args.name)}?project=${args.projectId}`,
     keywords: [args.name, "Topic"],
   };
 };
