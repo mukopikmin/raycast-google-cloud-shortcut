@@ -30,6 +30,7 @@ import { AlertPolicyList } from "../resources/cloud-monitoring/AlertPolicyList";
 import { DatastoreDatabaseList } from "../datastore/DatastoreDatabaseList";
 import { FirestoreDatabaseList } from "../firestore/FirestoreDatabaseList";
 import { WorkloadIdentityPoolList } from "../workload-identity/WorkloadIdentityPoolList";
+import { ApiGatewayList } from "../resources/api-gateway/ApiGatewayList";
 
 export type UserServiceResourceResult = {
   services: (SearchableService | NonSearchableService)[];
@@ -147,6 +148,13 @@ export const useServiceResource = (projectId: string): UserServiceResourceResult
               keywords,
               isSearchEnabled: true,
               target: <PubSubSubscriptionList projectId={projectId} />,
+            };
+          case "API Gateway":
+            return {
+              ...service,
+              keywords,
+              isSearchEnabled: true,
+              target: <ApiGatewayList projectId={projectId} />,
             };
           case "Workflows":
             return {
