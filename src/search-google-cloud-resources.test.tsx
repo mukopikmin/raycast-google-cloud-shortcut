@@ -21,14 +21,31 @@ vi.mock("./resources/project/ProjectList", () => ({ ProjectList: () => null }));
 vi.mock("./service/useServiceResource", () => ({
   useServiceResource: (projectId: string) => ({
     services: [
-      { name: "Cloud Run Services", isSearchEnabled: true, keywords: [], target: { resource: "services", projectId } },
-      { name: "Cloud Tasks", isSearchEnabled: true, keywords: [], target: { resource: "regions", projectId } },
-      { name: "BigQuery", isSearchEnabled: false, keywords: [], url: "https://console.cloud.google.com/bigquery" },
+      {
+        name: "Cloud Run Services",
+        isSearchEnabled: true,
+        keywords: [],
+        url: "https://console.cloud.google.com/run/services",
+        target: { resource: "services", projectId },
+      },
+      {
+        name: "Cloud Tasks",
+        isSearchEnabled: true,
+        keywords: [],
+        url: "https://console.cloud.google.com/cloudtasks",
+        target: { resource: "regions", projectId },
+      },
+      {
+        name: "Cloud Run functions (1st gen)",
+        isSearchEnabled: false,
+        keywords: [],
+        url: "https://console.cloud.google.com/functions?env=gen1&project=old",
+      },
     ],
   }),
 }));
 
-type ActionProps = { children?: ReactNode; actions?: ReactNode; title?: string; target?: unknown };
+type ActionProps = { children?: ReactNode; actions?: ReactNode; title?: string; target?: unknown; url?: string };
 const elements = (node: ReactNode): ReactElement<ActionProps>[] =>
   Children.toArray(node).flatMap((child) =>
     isValidElement<ActionProps>(child)
@@ -55,5 +72,13 @@ describe("single resource command", () => {
     expect(action).toMatchObject({ type: "Push", props: { target: { resource, projectId: "project" } } });
     expect(host.launch).not.toHaveBeenCalled();
     expect(actions.filter(({ type }) => type === "OpenInBrowser")).toHaveLength(3);
+  });
+  it("opens service shortcuts with the selected project and keeps existing parameters", () => {
+    const actions = elements(ServiceList({ projectId: "sample-project" }));
+    expect(actions.filter(({ type }) => type === "OpenInBrowser").map(({ props }) => props.url)).toEqual([
+      "https://console.cloud.google.com/run/services?project=sample-project",
+      "https://console.cloud.google.com/cloudtasks?project=sample-project",
+      "https://console.cloud.google.com/functions?env=gen1&project=sample-project",
+    ]);
   });
 });
