@@ -80,8 +80,8 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Bigtable | Database | - | - | - |
 | Cloud SQL | Database | Instances | Yes | Yes |
 | Cloud Spanner | Database | - | - | - |
-| Firestore | Database | - | - | - |
-| Datastore | Database | - | - | - |
+| Firestore | Database | Databases | - | - |
+| Datastore | Database | Databases | - | - |
 | Memorystore | Database | - | - | - |
 | VPC Networks | Networking | Networks | - | - |
 | Load Balancing | Networking | Forwarding Rules | - | - |
@@ -103,6 +103,7 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Cloud Trace | Operations | - | - | - |
 | Cloud Profiler | Operations | - | - | - |
 | Pub/Sub | Integration | Topics & Subscriptions | - | - |
+| API Gateway | Integration | Gateways | - | - |
 | Eventarc | Integration | - | - | - |
 | Workflows | Integration | Workflows | Yes | Yes |
 | Cloud Scheduler | Integration | Jobs | - | - |
