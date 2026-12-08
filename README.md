@@ -65,11 +65,11 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Service Name | Category | Resource Search | Cloud Logging Shortcut | Audit Logs Shortcut |
 |---|---|---|---|---|
 | Compute Engine | Compute | Instances | Yes | - |
-| Kubernetes Engine | Compute | Clusters | - | - |
+| Kubernetes Engine | Compute | Clusters | Yes | - |
 | Cloud Run Services | Compute | Services | Yes | Yes |
 | Cloud Run Jobs | Compute | Jobs | Yes | Yes |
 | Cloud Run Worker Pools | Compute | Worker Pools | Yes | Yes |
-| Cloud Functions | Compute | Functions (gen1) | Yes | Yes |
+| Cloud Run functions (1st gen) | Compute | Functions (gen1) | Yes | Yes |
 | App Engine | Compute | Services | Yes | Yes |
 | Batch | Compute | - | - | - |
 | Cloud Storage | Storage | Buckets | - | - |
@@ -78,8 +78,8 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Bigtable | Database | - | - | - |
 | Cloud SQL | Database | Instances | Yes | Yes |
 | Cloud Spanner | Database | - | - | - |
-| Firestore | Database | - | - | - |
-| Datastore | Database | - | - | - |
+| Firestore | Database | Databases | - | - |
+| Datastore | Database | Databases | - | - |
 | Memorystore | Database | - | - | - |
 | VPC Networks | Networking | Networks | - | - |
 | Load Balancing | Networking | Forwarding Rules | - | - |
@@ -101,6 +101,7 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Cloud Trace | Operations | - | - | - |
 | Cloud Profiler | Operations | - | - | - |
 | Pub/Sub | Integration | Topics & Subscriptions | - | - |
+| API Gateway | Integration | Gateways | - | - |
 | Eventarc | Integration | - | - | - |
 | Workflows | Integration | Workflows | Yes | Yes |
 | Cloud Scheduler | Integration | Jobs | - | - |
@@ -114,7 +115,7 @@ Cloud Logging and Cloud Audit Logs shortcuts are available for selected resource
 | Dataflow | Data Analytics | - | - | - |
 | Composer | Data Analytics | - | - | - |
 | Data Fusion | Data Analytics | - | - | - |
-| Dataplex | Data Analytics | - | - | - |
+| Knowledge Catalog | Data Analytics | - | - | - |
 | Vertex AI | Machine Learning | - | - | - |
 | API & Services | Billing | - | - | - |
 | API Library | Billing | - | - | - |

@@ -27,7 +27,10 @@ import { ComputeEngineInstanceList } from "../resources/compute-engine/ComputeEn
 import { LoadBalancerList } from "../resources/load-balancing/LoadBalancerList";
 import { IamList } from "../resources/iam/IamList";
 import { AlertPolicyList } from "../resources/cloud-monitoring/AlertPolicyList";
+import { DatastoreDatabaseList } from "../datastore/DatastoreDatabaseList";
+import { FirestoreDatabaseList } from "../firestore/FirestoreDatabaseList";
 import { WorkloadIdentityPoolList } from "../workload-identity/WorkloadIdentityPoolList";
+import { ApiGatewayList } from "../resources/api-gateway/ApiGatewayList";
 
 export type UserServiceResourceResult = {
   services: (SearchableService | NonSearchableService)[];
@@ -47,7 +50,7 @@ type NonSearchableService = SearchDisabledService & {
 export const useServiceResource = (projectId: string): UserServiceResourceResult => {
   return {
     services: availableServices.map((service): SearchableService | NonSearchableService => {
-      const keywords = [service.name, service.category];
+      const keywords = [service.name, service.category, ...(service.aliases ?? [])];
 
       if (isSearchEnabledService(service)) {
         switch (service.name) {
@@ -79,6 +82,20 @@ export const useServiceResource = (projectId: string): UserServiceResourceResult
               isSearchEnabled: true,
               target: <CloudSqlInstanceList projectId={projectId} />,
             };
+          case "Datastore":
+            return {
+              ...service,
+              keywords,
+              isSearchEnabled: true,
+              target: <DatastoreDatabaseList projectId={projectId} />,
+            };
+          case "Firestore":
+            return {
+              ...service,
+              keywords,
+              isSearchEnabled: true,
+              target: <FirestoreDatabaseList projectId={projectId} />,
+            };
           case "AlloyDB":
             return {
               ...service,
@@ -93,7 +110,7 @@ export const useServiceResource = (projectId: string): UserServiceResourceResult
               isSearchEnabled: true,
               target: <CloudStorageBucketList projectId={projectId} />,
             };
-          case "Cloud Functions":
+          case "Cloud Run functions (1st gen)":
             return {
               ...service,
               keywords,
@@ -131,6 +148,13 @@ export const useServiceResource = (projectId: string): UserServiceResourceResult
               keywords,
               isSearchEnabled: true,
               target: <PubSubSubscriptionList projectId={projectId} />,
+            };
+          case "API Gateway":
+            return {
+              ...service,
+              keywords,
+              isSearchEnabled: true,
+              target: <ApiGatewayList projectId={projectId} />,
             };
           case "Workflows":
             return {

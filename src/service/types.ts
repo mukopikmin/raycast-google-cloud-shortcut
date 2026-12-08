@@ -2,12 +2,14 @@ export type Service = SearchEnabledService | SearchDisabledService;
 
 export type SearchEnabledService = {
   name: SearchEnabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
 
 export type SearchDisabledService = {
   name: SearchDisabledServiceName;
+  aliases?: string[];
   category: Category;
   url: string;
 };
@@ -19,11 +21,12 @@ export const searchEnabledServiceNames = [
   "Cloud SQL",
   "AlloyDB",
   "Cloud Storage",
-  "Cloud Functions",
+  "Cloud Run functions (1st gen)",
   "Cloud Tasks",
   "Secret Manager",
   "Service Accounts",
   "Pub/Sub",
+  "API Gateway",
   "Workflows",
   "Cloud Scheduler",
   "Artifact Registry",
@@ -36,6 +39,8 @@ export const searchEnabledServiceNames = [
   "Load Balancing",
   "VPC Networks",
   "IAM & Admin",
+  "Datastore",
+  "Firestore",
   "Workload Identity Federation",
 ] as const;
 
@@ -44,14 +49,13 @@ export const searchDisabledServiceNames = [
   "BigQuery Data Transfer",
   "Bigtable",
   "Cloud Spanner",
-  "Firestore",
-  "Datastore",
   "Memorystore",
   "Batch",
   "Transfer Service",
   "Cloud NAT",
   "Cloud DNS",
   "Network Intelligence Center",
+  "Cloud Debugger",
   "Organization Policies",
   "Cloud KMS",
   "Certificate Manager",
@@ -60,14 +64,18 @@ export const searchDisabledServiceNames = [
   "Cloud Logging",
   "Cloud Trace",
   "Cloud Profiler",
+  "Source Repositories",
+  "Deployment Manager",
   "Eventarc",
   "Infrastructure Manager",
   "Dataproc",
   "Dataflow",
   "Composer",
   "Data Fusion",
-  "Dataplex",
+  "Knowledge Catalog",
   "Vertex AI",
+  "Vertex AI Workbench",
+  "AutoML",
   "API & Services",
   "API Library",
   "Credentials",
