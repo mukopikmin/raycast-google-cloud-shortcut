@@ -247,7 +247,8 @@ export const availableServices: Service[] = [
     url: "https://console.cloud.google.com/bigquery/transfers",
   },
   {
-    name: "Dataproc",
+    name: "Managed Service for Apache Spark (Dataproc Clusters)",
+    aliases: ["Dataproc"],
     category: "Data Analytics",
     url: "https://console.cloud.google.com/dataproc/clusters",
   },
@@ -257,7 +258,8 @@ export const availableServices: Service[] = [
     url: "https://console.cloud.google.com/dataflow",
   },
   {
-    name: "Composer",
+    name: "Managed Service for Apache Airflow",
+    aliases: ["Composer", "Cloud Composer"],
     category: "Data Analytics",
     url: "https://console.cloud.google.com/composer",
   },
@@ -274,7 +276,8 @@ export const availableServices: Service[] = [
   },
 
   {
-    name: "Vertex AI",
+    name: "Gemini Enterprise Agent Platform",
+    aliases: ["Vertex AI"],
     category: "Machine Learning",
     url: "https://console.cloud.google.com/vertex-ai",
   },
