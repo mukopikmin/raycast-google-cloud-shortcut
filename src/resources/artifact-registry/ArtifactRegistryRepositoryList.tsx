@@ -1,5 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { ErrorDetail } from "../../components/ErrorDetail";
+import { artifactRegistryConsoleUrl } from "../../service/constants";
 import { useArtifactRegistry } from "./useArtifactRegistry";
 import { withGoogleAccessToken } from "../../auth/google";
 
@@ -15,8 +16,19 @@ const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Prop
     return <ErrorDetail error={error} />;
   }
 
+  const repositoriesUrl = new URL(artifactRegistryConsoleUrl);
+  repositoriesUrl.searchParams.set("project", projectId);
+
+  const openRepositoriesList = <Action.OpenInBrowser title="Open Repositories List" url={repositoriesUrl.toString()} />;
+
   return (
     <List isLoading={isLoading}>
+      {!isLoading && repositories?.length === 0 && (
+        <List.EmptyView
+          title="No repositories in this location"
+          actions={<ActionPanel>{openRepositoriesList}</ActionPanel>}
+        />
+      )}
       {repositories?.map((repo) => (
         <List.Item
           key={`${repo.location}/${repo.name}`}
@@ -28,6 +40,7 @@ const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Prop
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={repo.url} />
+              {openRepositoriesList}
             </ActionPanel>
           }
         />
