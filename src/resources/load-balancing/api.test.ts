@@ -84,26 +84,33 @@ describe("Load Balancing API", () => {
       "https://compute.googleapis.com/compute/v1/projects/sample-project/regions/us-central1/targetHttpProxies/regional-app-proxy",
       "access-token",
     );
-    expect(resources.map(({ name, url }) => ({ name, url }))).toEqual([
+    expect(
+      resources.map(({ name, url, opensForwardingRulesList }) => ({ name, url, opensForwardingRulesList })),
+    ).toEqual([
       {
         name: "global-app",
         url: "https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/global-app-url-map?project=sample-project",
+        opensForwardingRulesList: false,
       },
       {
         name: "global-network",
         url: "https://console.cloud.google.com/loadbalancing/advanced/forwardingRules/list?project=sample-project",
+        opensForwardingRulesList: true,
       },
       {
         name: "global-grpc-app-forwarding-rule",
         url: "https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/global-grpc-url-map?project=sample-project",
+        opensForwardingRulesList: false,
       },
       {
         name: "regional-app",
         url: "https://console.cloud.google.com/net-services/loadbalancing/details/regional/us-central1/regional-app-url-map?project=sample-project",
+        opensForwardingRulesList: false,
       },
       {
         name: "regional-network",
         url: "https://console.cloud.google.com/loadbalancing/advanced/forwardingRules/list?project=sample-project",
+        opensForwardingRulesList: true,
       },
     ]);
   });
@@ -139,6 +146,7 @@ describe("Load Balancing API", () => {
         region: "global",
         loadBalancingScheme: "EXTERNAL",
         url: "https://console.cloud.google.com/loadbalancing/advanced/forwardingRules/list?project=sample-project",
+        opensForwardingRulesList: true,
       },
     ]);
   });
