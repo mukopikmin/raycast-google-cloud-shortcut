@@ -173,9 +173,13 @@ export const CloudRunDeploymentList = ({
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={deployment.url} />
+              {deployment.uri ? (
+                <Action.CopyToClipboard title="Copy Primary URL" content={deployment.uri} />
+              ) : (
+                <Action.CopyToClipboard title="Copy Console URL" content={deployment.url} />
+              )}
               <OpenCloudLoggingAction target={deployment} />
               <OpenCloudAuditLoggingAction target={deployment} />
-              {deployment.uri && <Action.CopyToClipboard title="Copy Primary URL" content={deployment.uri} />}
               {secondaryAction?.(deployment)}
               {loadMoreAction}
               {reloadAction}
