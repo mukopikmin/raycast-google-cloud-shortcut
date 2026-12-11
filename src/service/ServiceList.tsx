@@ -31,7 +31,17 @@ export const ServiceList = (props: Props) => {
                 {service.isSearchEnabled && (
                   <Action.Push title={`Show ${service.name} Resources`} target={service.target} />
                 )}
-                <Action.OpenInBrowser url={consoleUrl.toString()} />
+                <Action.OpenInBrowser
+                  url={consoleUrl.toString()}
+                  shortcut={
+                    service.isSearchEnabled
+                      ? undefined
+                      : {
+                          macOS: { modifiers: ["cmd"], key: "return" },
+                          Windows: { modifiers: ["ctrl"], key: "enter" },
+                        }
+                  }
+                />
               </ActionPanel>
             }
           />
