@@ -48,7 +48,7 @@ describe("createCloudLoggingUrl", () => {
     });
   });
 
-  it("creates an AlloyDB cluster log query", () => {
+  it("includes cluster and instance logs for the selected AlloyDB cluster and region", () => {
     const target: CloudLoggingTarget = {
       kind: "alloydb-cluster",
       projectId: "sample-project",
@@ -58,7 +58,7 @@ describe("createCloudLoggingUrl", () => {
 
     expect(parseCloudLoggingUrl(createCloudLoggingUrl(target))).toEqual({
       query: [
-        'resource.type="alloydb.googleapis.com/Cluster"',
+        'resource.type=("alloydb.googleapis.com/Cluster" OR "alloydb.googleapis.com/Instance")',
         'resource.labels.cluster_id="primary-cluster"',
         'resource.labels.location="asia-northeast1"',
       ].join("\n"),
