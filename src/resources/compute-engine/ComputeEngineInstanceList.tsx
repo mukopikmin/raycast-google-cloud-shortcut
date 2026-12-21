@@ -42,8 +42,8 @@ const ComputeEngineInstanceListComponent = (props: Props) => {
               actions={
                 <ActionPanel>
                   <Action.OpenInBrowser url={instance.url} />
-                  <OpenCloudLoggingAction target={instance} />
                   <Action.CopyToClipboard title="Copy Instance ID" content={instance.id} />
+                  <OpenCloudLoggingAction target={instance} />
                   {instance.internalIp && (
                     <Action.CopyToClipboard title="Copy Internal IP" content={instance.internalIp} />
                   )}

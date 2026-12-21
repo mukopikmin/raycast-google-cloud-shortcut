@@ -28,6 +28,7 @@ const CloudSqlInstanceListComponent = (props: Props) => {
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={instance.url} />
+              <Action.CopyToClipboard title="Copy Console URL" content={instance.url} />
               <OpenCloudLoggingAction target={instance} />
               <OpenCloudAuditLoggingAction target={instance} />
             </ActionPanel>

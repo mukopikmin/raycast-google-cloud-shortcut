@@ -29,6 +29,7 @@ const AppEngineServiceListComponent = (props: Props) => {
             actions={
               <ActionPanel>
                 <Action.OpenInBrowser url={service.url} />
+                <Action.CopyToClipboard title="Copy Console URL" content={service.url} />
                 <OpenCloudLoggingAction target={service} />
                 <OpenCloudAuditLoggingAction target={service} />
               </ActionPanel>

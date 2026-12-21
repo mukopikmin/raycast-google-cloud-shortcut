@@ -4,6 +4,7 @@ import { CloudRunDeploymentList, type CloudRunDeploymentListResult } from "./Clo
 import { CloudRunServicesList } from "./CloudRunServicesList";
 import { useCloudRunServices } from "./useCloudRunServices";
 import { createCloudRunDeployment } from "./types";
+import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { SearchDiagnosticsAction } from "../../components/SearchDiagnosticsAction";
 
 vi.mock("react", async (importOriginal) => ({
@@ -58,6 +59,27 @@ const result: CloudRunDeploymentListResult = {
   loadMore: vi.fn(async () => undefined),
   error: undefined,
 };
+
+describe("Cloud Run deployment actions", () => {
+  it.each([
+    { uri: "https://service.example.com", copyTitle: "Copy Primary URL" },
+    { uri: undefined, copyTitle: "Copy Console URL" },
+  ])("uses $copyTitle for the second action", ({ uri, copyTitle }) => {
+    const deployment = { ...service, uri };
+    const rendered = elements(
+      CloudRunDeploymentList({ ...result, resourceName: "Services", deployments: [deployment], hasMore: false }),
+    );
+    const row = rendered.find(({ props }) => props.id === deployment.id);
+    const [, primary, secondary, logs] = elements(row?.props.actions);
+
+    expect(primary).toMatchObject({ type: "OpenInBrowser", props: { url: deployment.url } });
+    expect(secondary).toMatchObject({
+      type: "CopyToClipboard",
+      props: { title: copyTitle, content: uri ?? deployment.url },
+    });
+    expect(logs).toMatchObject({ type: OpenCloudLoggingAction, props: { target: deployment } });
+  });
+});
 
 describe("Cloud Run partial service results", () => {
   beforeEach(() => vi.clearAllMocks());

@@ -32,6 +32,7 @@ const AlloyDbClusterListComponent = (props: Props) => {
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={cluster.url} />
+              <Action.CopyToClipboard title="Copy Console URL" content={cluster.url} />
               <OpenCloudLoggingAction target={cluster} />
               <OpenCloudAuditLoggingAction target={cluster} />
             </ActionPanel>

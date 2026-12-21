@@ -28,6 +28,7 @@ const WorkflowListComponent = ({ projectId }: Props) => {
           actions={
             <ActionPanel>
               <Action.OpenInBrowser url={workflow.url} />
+              <Action.CopyToClipboard title="Copy Console URL" content={workflow.url} />
               <OpenCloudLoggingAction target={workflow} />
               <OpenCloudAuditLoggingAction target={workflow} />
             </ActionPanel>
