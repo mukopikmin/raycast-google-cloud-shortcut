@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createPubSubSubscription, createPubSubTopic } from "./types";
 import { fetchGoogleApi } from "../../auth/api";
 import { listPubSubSubscriptionsPage, listPubSubTopicsPage } from "./api";
 
@@ -103,5 +104,21 @@ describe("Pub/Sub API", () => {
       subscriptions: [],
       nextPageToken: undefined,
     });
+  });
+});
+
+describe("Pub/Sub Console URLs", () => {
+  it.each(["orders+archive", "orders%", "orders%2Farchive"])("preserves the API ID %s as one path segment", (name) => {
+    const projectId = "sample-project";
+    const topic = createPubSubTopic({ name, projectId });
+    const subscription = createPubSubSubscription({ name, projectId, topic: name, subscriptionType: "Pull" });
+
+    for (const resource of [topic, subscription]) {
+      const url = new URL(resource.url);
+      const path = url.pathname.split("/");
+      expect(path).toHaveLength(5);
+      expect(decodeURIComponent(path[4])).toBe(name);
+      expect(url.searchParams.get("project")).toBe(projectId);
+    }
   });
 });
