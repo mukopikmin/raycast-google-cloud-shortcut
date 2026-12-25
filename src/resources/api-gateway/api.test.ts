@@ -40,10 +40,13 @@ describe("API Gateway API", () => {
       state: "ACTIVE",
       defaultHostname: "orders.example.gateway.dev",
       apiConfig: "projects/sample/locations/global/apis/orders/configs/v1",
-      url: "https://console.cloud.google.com/api-gateway/gateway/us-central1/orders?project=sample",
+      url: "https://console.cloud.google.com/api-gateway/gateway/orders/location/us-central1?project=sample",
     });
     expect(page.resources[1].id).not.toBe(page.resources[0].id);
     expect(page.resources[1].region).toBe("europe-west1");
+    expect(page.resources[1].url).toBe(
+      "https://console.cloud.google.com/api-gateway/gateway/orders/location/europe-west1?project=sample",
+    );
   });
 
   it("handles an empty response without requesting more pages", async () => {
