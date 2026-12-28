@@ -27,7 +27,7 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "2.16.2",
+    "@raycast/api": "2.18.1",
     "@raycast/utils": "2.3.3"
   },
   "devDependencies": {
@@ -36,7 +36,7 @@
     "@types/react": "19.3.0",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vitest": "^5.1.2"
   },
   "scripts": {
