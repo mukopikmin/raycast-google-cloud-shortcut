@@ -26,7 +26,7 @@ export const listApiGatewaysPage = async (
         id: gateway.name,
         name,
         region,
-        url: `https://console.cloud.google.com/api-gateway/gateway/${region}/${name}?project=${projectId}`,
+        url: `https://console.cloud.google.com/api-gateway/gateway/${name}/location/${region}?project=${projectId}`,
       };
     }),
     nextPageToken: body.nextPageToken,
