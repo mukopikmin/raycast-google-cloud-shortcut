@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useWorkflows } from "./useWorkflows";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { withGoogleAccessToken } from "../../auth/google";
@@ -12,12 +12,8 @@ type Props = {
 const WorkflowListComponent = ({ projectId }: Props) => {
   const { workflows, isLoading, error } = useWorkflows(projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {workflows?.map((workflow) => (
         <List.Item
           key={workflow.name}
@@ -35,7 +31,7 @@ const WorkflowListComponent = ({ projectId }: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

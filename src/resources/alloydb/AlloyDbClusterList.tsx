@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useAlloyDbClusters } from "./useAlloyDbClusters";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { withGoogleAccessToken } from "../../auth/google";
@@ -12,12 +12,8 @@ type Props = {
 const AlloyDbClusterListComponent = (props: Props) => {
   const { clusters, isLoading, error } = useAlloyDbClusters(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {clusters?.map((cluster) => (
         <List.Item
           key={cluster.id}
@@ -39,7 +35,7 @@ const AlloyDbClusterListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

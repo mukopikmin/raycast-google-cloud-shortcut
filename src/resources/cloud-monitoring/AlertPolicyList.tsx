@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { useAlertPolicies } from "./useAlertPolicies";
 import { withGoogleAccessToken } from "../../auth/google";
 
@@ -11,11 +10,7 @@ type Props = {
 
 const AlertPolicyListComponent = ({ projectId }: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { alertPolicies, error, ...pagination } = useAlertPolicies(projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { alertPolicies, ...pagination } = useAlertPolicies(projectId, searchText);
 
   return (
     <PaginatedResourceList

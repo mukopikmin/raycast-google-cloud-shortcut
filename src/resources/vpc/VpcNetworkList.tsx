@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useVpcNetworks } from "./useVpcNetworks";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -10,12 +10,8 @@ type Props = {
 const VpcNetworkListComponent = (props: Props) => {
   const { networks, isLoading, error } = useVpcNetworks(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {networks?.map((network) => (
         <List.Item
           key={network.id}
@@ -31,7 +27,7 @@ const VpcNetworkListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

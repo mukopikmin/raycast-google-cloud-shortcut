@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useServiceAccounts } from "./useServiceAccounts";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -10,12 +10,8 @@ type Props = {
 const ServiceAccountListComponent = (props: Props) => {
   const { serviceAccounts, isLoading, error } = useServiceAccounts(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {serviceAccounts?.map((serviceAccount) => (
         <List.Item
           key={serviceAccount.id}
@@ -31,7 +27,7 @@ const ServiceAccountListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useCloudTasks } from "./useCloudTasks";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -11,12 +11,8 @@ type Props = {
 const CloudTasksQueueListComponent = (props: Props) => {
   const { queues, isLoading, error } = useCloudTasks(props.projectId, props.locationId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {queues?.map((queue) => (
         <List.Item
           key={queue.name}
@@ -31,7 +27,7 @@ const CloudTasksQueueListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

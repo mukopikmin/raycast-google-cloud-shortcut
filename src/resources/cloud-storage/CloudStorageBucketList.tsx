@@ -2,7 +2,6 @@ import { useState } from "react";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useCloudStorage } from "./useCloudStorage";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -11,11 +10,7 @@ type Props = {
 
 const CloudStorageBucketListComponent = (props: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { buckets, error, ...pagination } = useCloudStorage(props.projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { buckets, ...pagination } = useCloudStorage(props.projectId, searchText);
 
   return (
     <PaginatedResourceList

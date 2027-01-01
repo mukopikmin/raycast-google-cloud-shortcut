@@ -1,6 +1,7 @@
-import type { OAuth } from "@raycast/api";
+import { List, type OAuth } from "@raycast/api";
 import { Children, isValidElement, type ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ResourceList as ListView, SignInItem } from "../components/ResourceList";
 import { ErrorDetail } from "../components/ErrorDetail";
 import { refreshGoogleAccessToken, useGoogleApi, withGoogleAccessToken } from "./google";
 import { GoogleAuthenticationContext } from "./GoogleAuthenticationContext";
@@ -10,6 +11,10 @@ import { GoogleApiError } from "./GoogleApiError";
 const provider = vi.hoisted(() => ({
   client: { getTokens: vi.fn(), setTokens: vi.fn(), removeTokens: vi.fn() },
   authorize: vi.fn(),
+  push: vi.fn(),
+  pop: vi.fn(),
+  toast: vi.fn(),
+  opened: { current: false },
   launch: vi.fn(async () => {
     throw new Error("command cannot launch itself");
   }),
@@ -70,6 +75,8 @@ vi.mock("react", async (importOriginal) => ({
   useState: runtime.useState,
   useCallback: (callback: unknown) => callback,
   useContext: runtime.getRecovery,
+  useRef: () => provider.opened,
+  useEffect: (effect: () => void) => effect(),
 }));
 vi.mock("./authorize", () => ({
   GOOGLE_SCOPE: "https://www.googleapis.com/auth/cloud-platform",
@@ -77,7 +84,10 @@ vi.mock("./authorize", () => ({
 }));
 vi.mock("@raycast/utils", () => ({ OAuthService: { google: () => provider }, usePromise: runtime.usePromise }));
 vi.mock("@raycast/api", () => ({
-  List: "List",
+  List: Object.assign(() => null, { Item: "Item" }),
+  useNavigation: () => provider,
+  showToast: provider.toast,
+  Toast: { Style: { Failure: "Failure" } },
   Detail: "Detail",
   Action: "Action",
   ActionPanel: "ActionPanel",
@@ -101,19 +111,31 @@ const getActions = (props: Parameters<typeof ErrorDetail>[0]) =>
   Children.toArray(ErrorDetail(props).props.actions?.props.children).filter(
     (node): node is ReactElement<{ title: string; onAction: () => Promise<void> }> => isValidElement(node),
   );
+const showPrompt = (view = render()) => {
+  expect(view.type).toBe(ListView);
+  const list = ListView(view.props);
+  expect(list.type).toBe(List);
+  const item = list.props.children[0];
+  expect(item.type).toBe(SignInItem);
+  const row = SignInItem(item.props);
+  const detail = provider.push.mock.calls[0][0];
+  expect(detail.type).toBe(ErrorDetail);
+  return { row, detail };
+};
 const fetchMock = vi.fn<typeof fetch>();
 
 describe("authentication in the current resource view", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     runtime.reset();
+    provider.opened.current = false;
     provider.client.getTokens.mockResolvedValue(tokenSet());
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
 
   it("waits for authorization before mounting resources and preserves view props", async () => {
-    expect(render()).toMatchObject({ type: "List", props: { isLoading: true } });
+    expect(render()).toMatchObject({ type: List, props: { isLoading: true } });
     await runtime.settle();
     expect(render()).toMatchObject({ type: ResourceList, props: { projectId: "project" } });
     expect(ResourceList(render().props).props.children).toBe("project:valid-access");
@@ -129,6 +151,12 @@ describe("authentication in the current resource view", () => {
     provider.authorize.mockResolvedValueOnce("reauthorized-access");
     render();
     await runtime.settle();
+    const { detail } = showPrompt();
+    expect(provider.authorize).not.toHaveBeenCalled();
+    await getActions(detail.props)[0].props.onAction();
+    expect(provider.pop).toHaveBeenCalledOnce();
+    render();
+    await runtime.settle();
     expect(render().type).toBe(ResourceList);
     expect(useGoogleApi().accessToken).toBe("reauthorized-access");
     expect(provider.authorize).toHaveBeenCalledOnce();
@@ -141,7 +169,7 @@ describe("authentication in the current resource view", () => {
     fetchMock.mockRejectedValueOnce(new Error("Network unavailable"));
     render();
     await runtime.settle();
-    const failure = render() as ReactElement<Parameters<typeof ErrorDetail>[0]>;
+    const { detail: failure } = showPrompt();
     expect(failure.type).toBe(ErrorDetail);
     expect(failure.props.error.message).toBe("Network unavailable");
     fetchMock.mockResolvedValueOnce(Response.json({ access_token: "recovered" }));
@@ -158,13 +186,17 @@ describe("authentication in the current resource view", () => {
     provider.authorize.mockRejectedValueOnce(new Error("Authorization cancelled"));
     render();
     await runtime.settle();
-    const failure = render() as ReactElement<Parameters<typeof ErrorDetail>[0]>;
-    expect(failure.props.error.message).toBe("Authorization cancelled");
+    const { detail: failure } = showPrompt();
+    expect(provider.authorize).not.toHaveBeenCalled();
+    await getActions(failure.props)[0].props.onAction();
+    expect(provider.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ message: expect.stringContaining("Authorization cancelled") }),
+    );
+    const { row } = showPrompt();
+    expect(provider.push).toHaveBeenCalledOnce();
     provider.authorize.mockResolvedValueOnce("new-login");
-    await getActions(failure.props)
-      .find(({ props }) => props.title === "Sign in to Google")!
-      .props.onAction();
-    expect(render()).toMatchObject({ type: "List", props: { isLoading: true } });
+    await row.props.actions.props.children[0].props.onAction();
+    expect(render()).toMatchObject({ type: List, props: { isLoading: true } });
     await runtime.settle();
     expect(render().type).toBe(ResourceList);
     expect(useGoogleApi().accessToken).toBe("new-login");
@@ -186,7 +218,7 @@ describe("authentication in the current resource view", () => {
     expect(failure).toBeInstanceOf(GoogleAuthenticationRequiredError);
     provider.authorize.mockResolvedValueOnce("fresh-access");
     await getActions({ error: failure! })[0].props.onAction();
-    expect(render()).toMatchObject({ type: "List", props: { isLoading: true } });
+    expect(render()).toMatchObject({ type: List, props: { isLoading: true } });
     await runtime.settle();
     expect(render()).toMatchObject({ type: ResourceList, props: { projectId: "project" } });
     expect(useGoogleApi().accessToken).toBe("fresh-access");
@@ -199,7 +231,7 @@ describe("authentication in the current resource view", () => {
     provider.client.getTokens.mockRejectedValueOnce(new Error("Stored tokens unavailable"));
     render();
     await runtime.settle();
-    const failure = render() as ReactElement<Parameters<typeof ErrorDetail>[0]>;
+    const { detail: failure } = showPrompt();
     provider.authorize.mockResolvedValueOnce("fresh-access");
     await getActions(failure.props)[0].props.onAction();
     render();
@@ -209,11 +241,34 @@ describe("authentication in the current resource view", () => {
     expect(provider.launch).not.toHaveBeenCalled();
   });
 
+  it("keeps results and search text after dismissing a 401 prompt without opening OAuth again", async () => {
+    render();
+    await runtime.settle();
+    render();
+    const result = <List.Item title="Existing resource" />;
+    const props = { children: result, error: new GoogleApiError(401, "Unauthorized"), searchText: "existing" };
+    const view = <ListView {...props} />;
+    showPrompt(view);
+    provider.pop(); // Esc
+    const { row } = showPrompt(view);
+    expect(provider.push).toHaveBeenCalledOnce();
+    expect(provider.authorize).not.toHaveBeenCalled();
+    expect(ListView(props).props.children[1]).toBe(result);
+    expect(ListView(props).props.searchText).toBe("existing");
+    provider.authorize.mockResolvedValueOnce("fresh-access");
+    await row.props.actions.props.children[0].props.onAction();
+    expect(provider.authorize).toHaveBeenCalledOnce();
+    expect(provider.pop).toHaveBeenCalledOnce();
+  });
+
   it("does not offer sign-in for permission errors even inside an authenticated view", async () => {
     render();
     await runtime.settle();
     render();
-    expect(getActions({ error: new GoogleApiError(403, "Forbidden") })).toEqual([]);
+    const view = ListView({ error: new GoogleApiError(403, "Forbidden") });
+    expect(view.type).toBe(ErrorDetail);
+    expect(getActions(view.props)).toEqual([]);
+    expect(provider.push).not.toHaveBeenCalled();
     expect(provider.launch).not.toHaveBeenCalled();
   });
 });

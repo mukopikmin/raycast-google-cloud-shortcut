@@ -3,7 +3,6 @@ import { useState } from "react";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { ActionPanel, Action, Icon, List } from "@raycast/api";
 import { useKubernetesEngineClusters } from "./useKubernetesEngineClusters";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 import { createKubernetesEngineClusterUrl } from "./types";
 
@@ -13,11 +12,7 @@ type Props = {
 
 const KubernetesEngineClusterListComponent = ({ projectId }: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { clusters, error, ...pagination } = useKubernetesEngineClusters(projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { clusters, ...pagination } = useKubernetesEngineClusters(projectId, searchText);
 
   return (
     <PaginatedResourceList

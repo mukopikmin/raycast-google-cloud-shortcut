@@ -2,7 +2,6 @@ import { useState } from "react";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { usePubSubResources } from "./usePubSubResources";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -11,11 +10,7 @@ type Props = {
 
 const PubSubSubscriptionListComponent = (props: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { resources, error, ...pagination } = usePubSubResources(props.projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { resources, ...pagination } = usePubSubResources(props.projectId, searchText);
 
   return (
     <PaginatedResourceList

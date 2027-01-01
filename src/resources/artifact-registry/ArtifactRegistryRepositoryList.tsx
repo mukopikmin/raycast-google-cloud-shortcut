@@ -1,5 +1,5 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { useArtifactRegistry } from "./useArtifactRegistry";
 import { withGoogleAccessToken } from "../../auth/google";
 
@@ -11,12 +11,8 @@ type Props = {
 const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Props) => {
   const { repositories, isLoading, error } = useArtifactRegistry(projectId, locationId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {repositories?.map((repo) => (
         <List.Item
           key={`${repo.location}/${repo.name}`}
@@ -32,7 +28,7 @@ const ArtifactRegistryRepositoryListComponent = ({ projectId, locationId }: Prop
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

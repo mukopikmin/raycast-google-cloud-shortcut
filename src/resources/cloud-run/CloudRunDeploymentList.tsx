@@ -4,6 +4,7 @@ import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { SearchDiagnosticsAction } from "../../components/SearchDiagnosticsAction";
 import { CloudRunDeployment } from "./types";
 
@@ -54,10 +55,6 @@ export const CloudRunDeploymentList = ({
   const canLoadMore = hasMore;
   const searching = Boolean(searchText.trim());
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   const loadMoreAction = canLoadMore ? (
     <Action title={`Load More ${resourceName}`} icon={Icon.ArrowDown} onAction={loadMore} />
   ) : null;
@@ -81,7 +78,8 @@ export const CloudRunDeploymentList = ({
     ) : null;
 
   return (
-    <List
+    <ResourceList
+      error={error}
       isLoading={isLoading || isLoadingMore}
       filtering={false}
       throttle
@@ -234,6 +232,6 @@ export const CloudRunDeploymentList = ({
           }
         />
       )}
-    </List>
+    </ResourceList>
   );
 };

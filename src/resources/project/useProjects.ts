@@ -21,7 +21,7 @@ type SuccessResult = {
 };
 
 type ErrorResult = {
-  projects: undefined;
+  projects: Project[] | undefined;
   isLoading: false;
   error: Error;
   refreshProjects: () => Promise<void>;
@@ -45,7 +45,6 @@ export const useProjects = (): UseProjectsResult => {
       await cacheProjects(fetchedProjects);
       setProjects(fetchedProjects);
     } catch (error) {
-      setProjects(undefined);
       setError(error instanceof Error ? error : new Error(String(error)));
     } finally {
       setIsLoading(false);
@@ -80,7 +79,7 @@ export const useProjects = (): UseProjectsResult => {
 
   if (error) {
     return {
-      projects: undefined,
+      projects,
       isLoading: false,
       error,
       refreshProjects,

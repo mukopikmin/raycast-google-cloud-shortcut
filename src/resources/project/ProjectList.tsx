@@ -1,28 +1,22 @@
 import { ActionPanel, Action, Icon, List } from "@raycast/api";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { ServiceList } from "../../service/ServiceList";
 import { useProjects } from "./useProjects";
 import { useProjectHistory } from "./useProjectHistory";
 import { sortProjectsByRecency } from "./history";
-import { isGoogleAuthenticationError } from "../../auth/GoogleAuthenticationError";
 
 export const ProjectList = () => {
   const { projects, isLoading, error, refreshProjects, signInAndRefreshProjects } = useProjects();
   const history = useProjectHistory();
   const displayError = error || history.error;
 
-  if (displayError) {
-    return (
-      <ErrorDetail
-        error={displayError}
-        onRetry={refreshProjects}
-        onSignIn={isGoogleAuthenticationError(displayError) ? signInAndRefreshProjects : undefined}
-      />
-    );
-  }
-
   return (
-    <List isLoading={isLoading || history.isLoading}>
+    <ResourceList
+      error={displayError}
+      onRetry={refreshProjects}
+      onSignIn={signInAndRefreshProjects}
+      isLoading={isLoading || history.isLoading}
+    >
       <List.EmptyView
         title="No Projects"
         actions={
@@ -50,6 +44,6 @@ export const ProjectList = () => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };

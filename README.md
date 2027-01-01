@@ -18,7 +18,7 @@ TBD
 
 ## Signing In
 
-Resource access and project refresh ask you to sign in when authentication is needed. Sign-in completes in the current command, then the selected list loads. If authentication fails, use **Sign in to Google** in the error screen to start a fresh login. Browsing cached projects and opening Console shortcuts do not require signing in.
+When Google credentials cannot be refreshed, press **Esc** on the sign-in prompt to return to the list, or **Enter** to start Google sign-in. You can also select **Sign in to Google** from the list later. After sign-in, the selected list reloads. Browsing cached projects and opening Console shortcuts do not require signing in.
 
 ## Refreshing Projects
 

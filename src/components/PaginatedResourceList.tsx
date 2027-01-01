@@ -1,3 +1,4 @@
+import { ResourceList } from "./ResourceList";
 import { useState, type ReactNode } from "react";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { RESOURCE_LIMIT } from "../pagination/pages";
@@ -5,6 +6,7 @@ import { ResourcePagination } from "../pagination/types";
 import { SearchDiagnosticsAction } from "./SearchDiagnosticsAction";
 
 type Props = ResourcePagination & {
+  error?: Error;
   projectId?: string;
   resourceName: string;
   loadedCount: number;
@@ -15,6 +17,7 @@ type Props = ResourcePagination & {
 };
 
 export const PaginatedResourceList = ({
+  error,
   resourceName,
   loadedCount,
   isLoading,
@@ -67,7 +70,8 @@ export const PaginatedResourceList = ({
   const name = resourceName.toLowerCase();
 
   return (
-    <List
+    <ResourceList
+      error={error}
       isLoading={isLoading || isLoadingMore}
       filtering={false}
       throttle
@@ -141,6 +145,6 @@ export const PaginatedResourceList = ({
           actions={actions ? <ActionPanel>{actions}</ActionPanel> : undefined}
         />
       )}
-    </List>
+    </ResourceList>
   );
 };

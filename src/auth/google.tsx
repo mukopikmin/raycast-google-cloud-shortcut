@@ -1,7 +1,7 @@
 import { useCallback, useState, type ComponentType } from "react";
-import { List } from "@raycast/api";
+import { List, showToast, Toast } from "@raycast/api";
 import { OAuthService, usePromise } from "@raycast/utils";
-import { ErrorDetail } from "../components/ErrorDetail";
+import { ResourceList } from "../components/ResourceList";
 import { createGoogleSession } from "./session";
 import { createGoogleAuthorization, GOOGLE_SCOPE } from "./authorize";
 import { GoogleAuthenticationContext } from "./GoogleAuthenticationContext";
@@ -26,20 +26,25 @@ const session = createGoogleSession(
 );
 
 export const refreshGoogleAccessToken = session.refresh;
-export const authorizeGoogleAccessToken = session.authorize;
+export const authorizeGoogleAccessToken = session.authorizeSilently;
 export const signInToGoogle = session.signIn;
 
 export const withGoogleAccessToken = <Props extends object>(Component: ComponentType<Props>) => {
   const WrappedComponent = (props: Props) => {
     const [signInAttempt, setSignInAttempt] = useState(0);
     const signIn = useCallback(async () => {
-      setSignInAttempt((attempt) => attempt + 1);
+      try {
+        await session.signIn();
+        setSignInAttempt((attempt) => attempt + 1);
+      } catch (error) {
+        await showToast({ style: Toast.Style.Failure, title: "Google sign-in failed", message: String(error) });
+      }
     }, []);
     // Keep authorization failures in view state instead of throwing a rejected
     // promise during rendering. Recheck credentials whenever a list is opened.
     const { data, isLoading, error, revalidate } = usePromise(
       async (attempt: number) => ({
-        accessToken: await (attempt > 0 ? session.signIn() : session.authorize()),
+        accessToken: attempt > 0 ? session.getAccessToken() : await authorizeGoogleAccessToken(),
         attempt,
       }),
       [signInAttempt],
@@ -49,7 +54,7 @@ export const withGoogleAccessToken = <Props extends object>(Component: Component
     if (isLoading || (data && data.attempt !== signInAttempt)) return <List isLoading />;
     if (error) {
       return (
-        <ErrorDetail
+        <ResourceList
           error={error}
           onSignIn={signIn}
           onRetry={async () => {

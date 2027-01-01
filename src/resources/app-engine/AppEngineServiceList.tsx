@@ -2,7 +2,7 @@ import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { useAppEngineServices } from "./useAppEngineServices";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -12,12 +12,8 @@ type Props = {
 const AppEngineServiceListComponent = (props: Props) => {
   const { services, isLoading, error } = useAppEngineServices(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {services?.map((service) => {
         return (
           <List.Item
@@ -37,7 +33,7 @@ const AppEngineServiceListComponent = (props: Props) => {
           />
         );
       })}
-    </List>
+    </ResourceList>
   );
 };
 
