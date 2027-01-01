@@ -1,15 +1,12 @@
 import { useState } from "react";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { withGoogleAccessToken } from "../../auth/google";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { useApiGateways } from "./useApiGateways";
 
 const ApiGatewayListComponent = ({ projectId }: { projectId: string }) => {
   const [searchText, setSearchText] = useState("");
-  const { gateways, error, unreachable, ...pagination } = useApiGateways(projectId, searchText);
-
-  if (error) return <ErrorDetail error={error} />;
+  const { gateways, unreachable, ...pagination } = useApiGateways(projectId, searchText);
 
   return (
     <PaginatedResourceList
