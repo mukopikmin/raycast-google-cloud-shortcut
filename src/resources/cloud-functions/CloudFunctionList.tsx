@@ -3,7 +3,6 @@ import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { useCloudFunctions } from "./useCloudFunctions";
 import { withGoogleAccessToken } from "../../auth/google";
 
@@ -13,11 +12,7 @@ type Props = {
 
 const CloudFunctionListComponent = ({ projectId }: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { functions, error, ...pagination } = useCloudFunctions(projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { functions, ...pagination } = useCloudFunctions(projectId, searchText);
 
   return (
     <PaginatedResourceList

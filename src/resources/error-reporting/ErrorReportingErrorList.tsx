@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
 import { useState } from "react";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { ErrorGroupDetail, getStatusColor } from "./ErrorReportingDetail";
 import { useErrorReporting } from "./useErrorReporting";
 import { withGoogleAccessToken } from "../../auth/google";
@@ -13,12 +13,13 @@ const ErrorReportingErrorListComponent = ({ projectId }: Props) => {
   const { errorGroups, isLoading, error } = useErrorReporting(projectId);
   const [showDetail, setShowDetail] = useState(false);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading} searchBarPlaceholder="Search errors..." isShowingDetail={showDetail}>
+    <ResourceList
+      error={error}
+      isLoading={isLoading}
+      searchBarPlaceholder="Search errors..."
+      isShowingDetail={showDetail}
+    >
       {errorGroups?.map((group) => {
         // Extract the first line of the error message for the title
         const firstLine = group.representative.message.split("\n")[0];
@@ -67,7 +68,7 @@ const ErrorReportingErrorListComponent = ({ projectId }: Props) => {
           />
         );
       })}
-    </List>
+    </ResourceList>
   );
 };
 

@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
 import { useCloudBuilds } from "./useCloudBuilds";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { CloudBuildStatus } from "./types";
 import { withGoogleAccessToken } from "../../auth/google";
 
@@ -33,12 +33,8 @@ const statusIcon = (status: CloudBuildStatus): { source: Icon; tintColor: Color 
 const CloudBuildListComponent = ({ projectId }: Props) => {
   const { builds, isLoading, error } = useCloudBuilds(projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading} searchBarPlaceholder="Search builds...">
+    <ResourceList error={error} isLoading={isLoading} searchBarPlaceholder="Search builds...">
       {builds?.map((build) => {
         const createdAt = new Date(build.createTime).toLocaleString();
         const title = build.triggerName ?? build.id;
@@ -60,7 +56,7 @@ const CloudBuildListComponent = ({ projectId }: Props) => {
           />
         );
       })}
-    </List>
+    </ResourceList>
   );
 };
 

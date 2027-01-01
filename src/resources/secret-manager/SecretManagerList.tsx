@@ -4,7 +4,6 @@ import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { useSecretManager } from "./useSecretManager";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -13,11 +12,7 @@ type Props = {
 
 const SecretManagerListComponent = (props: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { secrets, error, ...pagination } = useSecretManager(props.projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { secrets, ...pagination } = useSecretManager(props.projectId, searchText);
 
   return (
     <PaginatedResourceList

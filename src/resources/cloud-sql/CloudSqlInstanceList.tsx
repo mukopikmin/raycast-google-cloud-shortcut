@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useCloudSqlInstances } from "./useCloudSqlInstances";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 import { OpenCloudAuditLoggingAction } from "../../actions/cloud-logging/OpenCloudAuditLoggingAction";
 import { withGoogleAccessToken } from "../../auth/google";
@@ -12,12 +12,8 @@ type Props = {
 const CloudSqlInstanceListComponent = (props: Props) => {
   const { cloudSqlInstances, isLoading, error } = useCloudSqlInstances(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {cloudSqlInstances?.map((instance) => (
         <List.Item
           key={instance.id}
@@ -35,7 +31,7 @@ const CloudSqlInstanceListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

@@ -3,18 +3,13 @@ import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useCloudSchedulerJobs } from "./useCloudSchedulerJobs";
 import { toReadableCron } from "./cron";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = { projectId: string; locationId: string };
 
 const CloudSchedulerJobListComponent = ({ projectId, locationId }: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { scheduledJobs, error, ...pagination } = useCloudSchedulerJobs(projectId, locationId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { scheduledJobs, ...pagination } = useCloudSchedulerJobs(projectId, locationId, searchText);
 
   return (
     <PaginatedResourceList

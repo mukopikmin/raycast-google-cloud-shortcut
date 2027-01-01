@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PaginatedResourceList } from "../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
-import { ErrorDetail } from "../components/ErrorDetail";
 import { useWorkloadIdentityPools } from "./useWorkloadIdentityPools";
 import { withGoogleAccessToken } from "../auth/google";
 
@@ -18,11 +17,7 @@ const formatEnum = (value: string) =>
 
 const WorkloadIdentityPoolListComponent = ({ projectId }: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { pools, error, ...pagination } = useWorkloadIdentityPools(projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { pools, ...pagination } = useWorkloadIdentityPools(projectId, searchText);
 
   return (
     <PaginatedResourceList

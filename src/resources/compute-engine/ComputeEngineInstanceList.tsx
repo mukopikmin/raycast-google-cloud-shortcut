@@ -2,7 +2,6 @@ import { useState } from "react";
 import { PaginatedResourceList } from "../../components/PaginatedResourceList";
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useComputeEngineInstances } from "./useComputeEngineInstances";
-import { ErrorDetail } from "../../components/ErrorDetail";
 import { withGoogleAccessToken } from "../../auth/google";
 import { OpenCloudLoggingAction } from "../../actions/cloud-logging/OpenCloudLoggingAction";
 
@@ -12,11 +11,7 @@ type Props = {
 
 const ComputeEngineInstanceListComponent = (props: Props) => {
   const [searchText, setSearchText] = useState("");
-  const { instances, error, ...pagination } = useComputeEngineInstances(props.projectId, searchText);
-
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
+  const { instances, ...pagination } = useComputeEngineInstances(props.projectId, searchText);
 
   return (
     <PaginatedResourceList

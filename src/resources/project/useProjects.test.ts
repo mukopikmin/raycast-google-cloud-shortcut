@@ -93,6 +93,7 @@ describe("project browsing and authentication", () => {
     const actions = useProjects();
     await actions.refreshProjects();
     expect(mocks.setError).toHaveBeenLastCalledWith(error);
+    expect(mocks.setProjects).not.toHaveBeenCalledWith(undefined);
     expect(listProjects).not.toHaveBeenCalled();
     await actions.signInAndRefreshProjects();
     expect(signInToGoogle).toHaveBeenCalledOnce();

@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { useIamPolicies } from "./useIamPolicies";
-import { ErrorDetail } from "../../components/ErrorDetail";
+import { ResourceList } from "../../components/ResourceList";
 import { withGoogleAccessToken } from "../../auth/google";
 
 type Props = {
@@ -10,12 +10,8 @@ type Props = {
 const IamListComponent = (props: Props) => {
   const { iamMemberRoles, isLoading, error } = useIamPolicies(props.projectId);
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading} searchBarPlaceholder="Search members or roles...">
+    <ResourceList error={error} isLoading={isLoading} searchBarPlaceholder="Search members or roles...">
       {iamMemberRoles?.map((item) => (
         <List.Item
           key={item.id}
@@ -33,7 +29,7 @@ const IamListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

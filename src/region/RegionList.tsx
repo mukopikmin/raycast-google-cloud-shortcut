@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import { useGoogleApi, withGoogleAccessToken } from "../auth/google";
-import { ErrorDetail } from "../components/ErrorDetail";
+import { ResourceList } from "../components/ResourceList";
 import { Location } from "./types";
 
 type Props = {
@@ -23,12 +23,8 @@ const RegionListComponent = (props: Props) => {
     [props.projectId, accessToken],
   );
 
-  if (error) {
-    return <ErrorDetail error={error} />;
-  }
-
   return (
-    <List isLoading={isLoading}>
+    <ResourceList error={error} isLoading={isLoading}>
       {regions?.map((region) => (
         <List.Item
           key={region.id}
@@ -47,7 +43,7 @@ const RegionListComponent = (props: Props) => {
           }
         />
       ))}
-    </List>
+    </ResourceList>
   );
 };
 

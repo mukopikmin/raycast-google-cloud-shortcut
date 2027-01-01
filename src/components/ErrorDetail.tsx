@@ -19,7 +19,7 @@ export const ErrorDetail = ({ error, onRetry, onSignIn }: Props) => {
 **Message:**
 ${error.message}
 
-${signIn ? "Press Enter to sign in to Google." : "Please make sure you have authenticated and selected the right project."}
+${signIn ? "Press Enter to sign in to Google or Esc to return to the list." : "Please make sure you have authenticated and selected the right project."}
   `;
   return (
     <Detail
