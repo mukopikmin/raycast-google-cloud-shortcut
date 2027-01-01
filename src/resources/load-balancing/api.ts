@@ -75,30 +75,20 @@ const getApplicationLoadBalancerName = async (
   }
 };
 
-const createForwardingRuleConsoleUrl = async (
+const createApplicationLoadBalancerConsoleUrl = async (
   rule: ForwardingRuleResponse,
   region: string,
   projectId: string,
   accessToken: string,
-): Promise<string> => {
-  const isApplicationLoadBalancer = applicationLoadBalancerTargets.some((targetType) =>
-    rule.target?.includes(targetType),
-  );
+): Promise<string | undefined> => {
+  const loadBalancerName = await getApplicationLoadBalancerName(rule, accessToken);
+  if (!loadBalancerName) return undefined;
 
-  if (isApplicationLoadBalancer) {
-    const loadBalancerName = await getApplicationLoadBalancerName(rule, accessToken);
-    if (!loadBalancerName) {
-      return forwardingRulesConsoleUrl(projectId);
-    }
+  const encodedLoadBalancerName = encodeURIComponent(loadBalancerName);
 
-    const encodedLoadBalancerName = encodeURIComponent(loadBalancerName);
-
-    return region === "global"
-      ? `https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/${encodedLoadBalancerName}?project=${projectId}`
-      : `https://console.cloud.google.com/net-services/loadbalancing/details/regional/${region}/${encodedLoadBalancerName}?project=${projectId}`;
-  }
-
-  return forwardingRulesConsoleUrl(projectId);
+  return region === "global"
+    ? `https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/${encodedLoadBalancerName}?project=${projectId}`
+    : `https://console.cloud.google.com/net-services/loadbalancing/details/regional/${region}/${encodedLoadBalancerName}?project=${projectId}`;
 };
 
 export const listLoadBalancers = async (projectId: string, accessToken: string): Promise<LoadBalancerResource[]> => {
@@ -121,9 +111,9 @@ const listForwardingRules = async (projectId: string, accessToken: string): Prom
           if (!isLoadBalancerForwardingRule(rule)) continue;
 
           const region = regionKey.split("/").pop() ?? "global";
-          const url = isApplicationLoadBalancerForwardingRule(rule)
-            ? await createForwardingRuleConsoleUrl(rule, region, projectId, accessToken)
-            : forwardingRulesConsoleUrl(projectId);
+          const detailsUrl = isApplicationLoadBalancerForwardingRule(rule)
+            ? await createApplicationLoadBalancerConsoleUrl(rule, region, projectId, accessToken)
+            : undefined;
 
           rules.push({
             type: "forwardingRule",
@@ -136,7 +126,8 @@ const listForwardingRules = async (projectId: string, accessToken: string): Prom
             target: rule.target,
             region: region,
             loadBalancingScheme: rule.loadBalancingScheme,
-            url,
+            url: detailsUrl ?? forwardingRulesConsoleUrl(projectId),
+            opensForwardingRulesList: detailsUrl === undefined,
           });
         }
       }
